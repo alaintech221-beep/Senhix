@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <link rel="icon" type="image/png" href="https://i.ibb.co/s91ZtGJ8/kiev-ukraine-peut-signe-de-logo-tiktok-imprim-sur-papier-et-plac-le-fond-blanc-est-un-service-soci.jpg">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sen Tiktok | Booster Compte gratuit 🇸🇳</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;500;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --tiktok-pink: #fe2c55;
+            --tiktok-cyan: #25f4ee;
+            --dark-surface: #121212;
+        }
+
+        /* --- SÉLECTION --- */
+        * {
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+            -webkit-touch-callout: none;
+        }
+        input, textarea {
+            -webkit-user-select: text;
+            -moz-user-select: text;
+            -ms-user-select: text;
+            user-select: text;
+        }
+
+        body { font-family: 'Outfit', sans-serif; background-color: #f8f9fa; margin: 0; display: flex; flex-direction: column; min-height: 100vh; overflow-x: hidden; }
+
+        #human-verification, #processing-screen, #admin-panel {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            z-index: 9999; display: flex; align-items: center; justify-content: center; flex-direction: column;
+        }
+        #human-verification { background: rgba(0,0,0,0.98); backdrop-filter: blur(20px); }
+        #processing-screen { background: rgba(255,255,255,0.98); display: none; text-align: center; z-index: 10000; }
+        #admin-panel { background: white; display: none; z-index: 10001; overflow-y: auto; }
+
+        .spinner-custom {
+            width: 60px; height: 60px; border: 6px solid #f3f3f3;
+            border-top: 6px solid var(--tiktok-pink); border-radius: 50%;
+            animation: spin 1s linear infinite; margin-bottom: 20px;
+        }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+        .verify-box, .admin-box {
+            background: white; padding: 40px; border-radius: 30px;
+            text-align: center; max-width: 400px; width: 90%;
+            box-shadow: 0 0 40px rgba(254, 44, 85, 0.4);
+        }
+
+        .admin-item { display: flex; justify-content: space-between; align-items: center; padding: 15px 0; border-bottom: 1px solid #eee; }
+        .switch { position: relative; display: inline-block; width: 50px; height: 26px; }
+        .switch input { opacity: 0; width: 0; height: 0; }
+        .slider { position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: #ccc; transition: .4s; border-radius: 34px; }
+        .slider:before { position: absolute; content: ""; height: 20px; width: 20px; left: 3px; bottom: 3px; background-color: white; transition: .4s; border-radius: 50%; }
+        input:checked + .slider { background-color: var(--tiktok-pink); }
+        input:checked + .slider:before { transform: translateX(24px); }
+
+        .status-badge { font-size: 0.75rem; font-weight: 700; display: inline-flex; align-items: center; padding: 3px 10px; border-radius: 50px; margin-bottom: 10px; }
+        .status-online { background: #e8f5e9; color: #2e7d32; }
+        .status-offline { background: #ffebee; color: #c62828; }
+        .dot { height: 8px; width: 8px; border-radius: 50%; display: inline-block; margin-right: 5px; }
+        .dot-green { background-color: #4caf50; }
+        .dot-red { background-color: #f44336; }
+
+        .navbar { background: rgba(18, 18, 18, 0.95) !important; backdrop-filter: blur(15px); border-bottom: 2px solid var(--tiktok-pink); }
+        .navbar-brand { font-weight: 800; font-size: 1.8rem; letter-spacing: -1px; }
+        .brand-sen { color: #fff; }
+        .brand-tiktok { color: var(--tiktok-pink); text-shadow: 2px 2px var(--tiktok-cyan); }
+
+        .hero-premium {
+            background: linear-gradient(rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0.85)), 
+                        url('https://i.ibb.co/zT4ZfytL/20260106-090709.jpg') no-repeat center center;
+            background-size: cover;
+            background-attachment: fixed;
+            color: white; 
+            padding: 120px 0 80px 0; 
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-logo {
+            filter: drop-shadow(0 0 15px rgba(254, 44, 85, 0.6));
+            animation: pulse-logo 2s infinite ease-in-out;
+        }
+
+        @keyframes pulse-logo {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        .premium-badge {
+            background: var(--tiktok-pink);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            display: inline-block;
+            margin-bottom: 15px;
+            box-shadow: 0 4px 15px rgba(254, 44, 85, 0.3);
+        }
+
+        .highlight { background: linear-gradient(90deg, var(--tiktok-cyan), #fff, var(--tiktok-pink)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-weight: 800; }
+
+        .icon-3d { width: 70px; height: 70px; display: flex; align-items: center; justify-content: center; border-radius: 20px; margin: 0 auto 10px auto; font-size: 1.8rem; }
+        .bg-3d-heart { background: linear-gradient(145deg, #ff4d6d, #fe2c55); color: white; border-bottom: 4px solid #a30b2a; }
+        .bg-3d-eye { background: linear-gradient(145deg, #33d9ef, #25f4ee); color: #000; border-bottom: 4px solid #1ba8a4; }
+        .bg-3d-comment { background: linear-gradient(145deg, #42e695, #3bb2b8); color: white; border-bottom: 4px solid #2d8a8e; }
+        .bg-3d-share { background: linear-gradient(145deg, #00d2ff, #3a7bd5); color: white; border-bottom: 4px solid #0056b3; }
+        .bg-3d-star { background: linear-gradient(145deg, #ffd740, #ffc107); color: #000; border-bottom: 4px solid #c79100; }
+        .bg-3d-user { background: linear-gradient(145deg, #b388ff, #7c4dff); color: white; border-bottom: 4px solid #4a148c; }
+
+        .boost-card { border: none; border-radius: 24px; background: #fff; box-shadow: 0 10px 25px rgba(0,0,0,0.05); transition: 0.3s; height: 100%; display: flex; flex-direction: column; justify-content: space-between; }
+        .btn-boost { border-radius: 50px; font-weight: 700; padding: 12px; border: none; background: #121212; color: white; width: 100%; transition: 0.3s; }
+        .btn-boost:hover:not([disabled]) { background: var(--tiktok-pink); transform: translateY(-2px); }
+        .btn-boost:disabled { background: #ccc; cursor: not-allowed; }
+
+        #boost-form-section { display: none; flex: 1; }
+        .form-container { max-width: 500px; margin: 40px auto; background: white; padding: 35px; border-radius: 30px; box-shadow: 0 20px 40px rgba(0,0,0,0.1); }
+        .form-label { font-weight: 700; display: block; text-align: left; margin-bottom: 5px; color: #555; }
+        .input-custom { border-radius: 15px; padding: 12px; border: 2px solid #f0f0f0; margin-bottom: 20px; width: 100%; outline: none; }
+
+        .admin-trigger { 
+            background: none; 
+            border: none; 
+            color: #f8f9fa;
+            font-size: 0.5rem; 
+            cursor: default; 
+            outline: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        footer { background: #000; color: white; padding: 25px 0; margin-top: auto; }
+        #error-msg { display: none; color: #fe2c55; font-weight: bold; margin-top: 10px; }
+    </style>
+   <script>
+(function(_0x52a1,_0x3f2b){const _0x1a4c=function(_0x2b3d){while(--_0x2b3d){_0x52a1['push'](_0x52a1['shift']());}};_0x1a4c(++_0x3f2b);}(['hostname','remove','sentiktok.netlify.app','localhost','DOMContentLoaded','querySelectorAll','body','innerHTML','style, link[rel="stylesheet"]'],0x1c4));const _0x4d3e=function(_0x5a1b){const _0x3c2d=['hostname','remove','sentiktok.site','l','DOMContentLoaded','querySelectorAll','body','innerHTML','style, link[rel="stylesheet"]'];return _0x3c2d[_0x5a1b];};(function(){const _0x01=window['location'][_0x4d3e(0)];if(_0x01!==_0x4d3e(2)&&_0x01!==_0x4d3e(3)){const _0x02=document[_0x4d3e(5)](_0x4d3e(8));_0x02['forEach'](_0x03=>_0x03[_0x4d3e(1)]());document['addEventListener'](_0x4d3e(4),function(){document[_0x4d3e(6)][_0x4d3e(7)]="<h1 style='text-align:center;margin-top:100px;color:white;background:black;height:100vh;font-family:sans-serif;'>.</h1>";});}})();
+</script>
+</head>
+<body oncontextmenu="return false;">
+
+    <div id="admin-panel">
+        <div class="admin-box">
+            <h4 class="fw-bold mb-4">🔧 Gestion Admin</h4>
+            <div id="admin-list"></div>
+            <button class="btn btn-boost mt-4" onclick="closeAdmin()">SAUVEGARDER</button>
+        </div>
+    </div>
+
+    <div id="processing-screen">
+    <div class="spinner-custom"></div>
+    <h4 class="fw-bold">Traitement en cours...</h4>
+    <p id="processing-subtitle" style="color: #666; font-size: 0.9rem; max-width: 300px;">
+        Veuillez patienter, nous préparons votre commande...
+    </p>
+</div>
+
+    <div id="human-verification">
+        <div class="verify-box">
+            <img src="https://i.ibb.co/Nd8pggbV/20260105-094803.png" width="60" class="mb-3">
+            <h4 class="fw-bold">Sécurité</h4>
+            <div id="math-quest" class="math-question mb-3" style="font-size:1.5rem; font-weight:800; background:#f0f0f0; padding:15px; border-radius:15px;"></div>
+            <input type="number" id="captcha-answer" class="input-custom text-center" placeholder="Réponse...">
+            <button class="btn btn-boost" onclick="checkCaptcha()">VÉRIFIER</button>
+            <p id="error-msg">Réponse incorrecte !</p>
+        </div>
+    </div>
+
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+        <div class="container text-center">
+            <a class="navbar-brand mx-auto" href="#">
+                <span class="brand-sen">SEN</span><span class="brand-tiktok"> TIKTOK</span>
+            </a>
+        </div>
+    </nav>
+
+    <header class="hero-premium text-center">
+        <div class="container position-relative">
+            <div class="premium-badge"><i class="fas fa-bolt me-2"></i>BOOSTER SÉNÉGAL #1</div>
+            <br>
+            <img src="https://i.ibb.co/Nd8pggbV/20260105-094803.png" width="100" class="mb-4 hero-logo">
+            <h1 class="display-5 fw-800 mb-2" id="dynamic-title" style="font-weight: 800; letter-spacing: -2px;">PROPULSEZ VOTRE CONTENU</h1>
+            <p class="lead mb-4" style="font-weight: 400; opacity: 0.9; font-size: 1.1rem;">La plateforme de référence pour booster votre visibilité TikTok au Sénégal 🇸🇳</p>
+            <div class="d-inline-block px-4 py-2 bg-dark rounded-pill border border-secondary">
+                <p class="mb-0 fw-bold small" style="color:var(--tiktok-pink)">
+                    <i class="fas fa-check-circle me-2"></i>SERVICES 100% GRATUITS
+                </p>
+            </div>
+        </div>
+    </header>
+
+    <section id="services-section" class="py-5">
+        <div class="container text-center">
+            <div class="row g-4" id="services-grid"></div>
+        </div>
+    </section>
+
+    <section id="boost-form-section" class="py-5">
+        <div class="container">
+            <div class="form-container text-center">
+                <div id="selected-icon-container" class="icon-3d mb-4"></div>
+                <h3 class="fw-bold mb-4">Configuration</h3>
+                <label class="form-label">Votre nom / Pseudo</label>
+                <input type="text" id="user-name" class="input-custom" placeholder="Pseudo">
+                <label class="form-label">Lien de la vidéo</label>
+                <input type="url" id="tiktok-url" class="input-custom" placeholder="https://www.tiktok.com/...">
+                <button id="final-submit" class="btn btn-boost mb-3 py-3" onclick="startOrder()">LANCER LE BOOST <i class="fab fa-whatsapp ms-2"></i></button>
+                <br>
+                <button class="btn btn-link text-dark btn-sm" onclick="goHome()">Retour</button>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-4">
+        <div class="container text-center">
+            <button class="btn btn-outline-danger btn-sm mb-3" type="button" data-bs-toggle="collapse" data-bs-target="#disclaimerBox">
+                <i class="fas fa-exclamation-triangle me-2"></i>Afficher Avertissement & Droits
+            </button>
+            <div class="collapse" id="disclaimerBox">
+                <div class="card card-body border-0 shadow-sm mx-auto" style="max-width: 600px; border-radius: 20px; font-size: 0.85rem; text-align: left;">
+                    <p class="fw-bold text-danger mb-2">Avertissement :</p>
+                    <p>Nous déclinons toute responsabilité en cas de dommages ou de réclamations. L'utilisation de notre application se fait à vos propres risques.</p>
+                    <p class="fw-bold mb-2">Droits :</p>
+                    <p>Nous nous réservons le droit de modifier nos conditions générales d'utilisation et notre politique de confidentialité à tout moment.</p>
+                    <p class="text-muted italic">Si vous n'acceptez pas nos conditions générales d'utilisation, veuillez cesser d'utiliser nos services.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="text-center">
+        <div class="container">
+            <p class="mb-0 small opacity-50">
+                &copy; 2026 SEN TIKTOK - By Wizz Alain 
+                <button class="admin-trigger" onclick="requestAdmin()"></button>
+            </p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        document.onkeydown = function(e) {
+            if(e.keyCode == 123 || (e.ctrlKey && (e.keyCode == 85 || e.keyCode == 67 || e.keyCode == 83 || e.keyCode == 73 || e.keyCode == 74))) return false;
+        };
+
+const _SEC = "MjQwOTc="; 
+const _PH = "MjIxNzAwMDg3MDAx"; 
+
+        let services = JSON.parse(localStorage.getItem('senTiktokServices_v2')) || [
+            { id: 0, name: "J'aime", icon: 'fas fa-heart', class: 'bg-3d-heart', active: true },
+            { id: 1, name: "Vues", icon: 'fas fa-eye', class: 'bg-3d-eye', active: true },
+            { id: 2, name: "J’aime Commentaires", icon: 'fas fa-comment-dots', class: 'bg-3d-comment', active: true },
+            { id: 3, name: "Partages", icon: 'fas fa-share', class: 'bg-3d-share', active: true },
+            { id: 4, name: "Favoris", icon: 'fas fa-bookmark', class: 'bg-3d-star', active: true },
+            { id: 5, name: "Abonnés", icon: 'fas fa-user-plus', class: 'bg-3d-user', active: false }
+        ];
+
+        let selectedServiceIndex = -1;
+        let n1 = Math.floor(Math.random() * 10) + 1;
+        let n2 = Math.floor(Math.random() * 10) + 1;
+        let ans = n1 + n2;
+        
+        document.getElementById('math-quest').innerText = n1 + " + " + n2 + " = ?";
+
+        function checkCaptcha() {
+            let userVal = parseInt(document.getElementById('captcha-answer').value);
+            if (userVal === ans) {
+                document.getElementById('human-verification').style.display = 'none';
+                document.body.style.overflowY = 'auto';
+            } else {
+                document.getElementById('error-msg').style.display = 'block';
+            }
+        }
+
+        const COOLDOWN_TIME = 2 * 60 * 60 * 1000; 
+
+        function renderServices() {
+            const grid = document.getElementById('services-grid');
+            grid.innerHTML = "";
+            services.forEach((s, index) => {
+                grid.innerHTML += `
+                <div class="col-md-4 col-6">
+                    <div class="card boost-card p-4 ${s.active ? '' : 'opacity-75'}">
+                        <div>
+                            <div class="icon-3d ${s.class}" ${s.active ? '' : 'style="filter:grayscale(1)"'}><i class="${s.icon}"></i></div>
+                            <span class="status-badge ${s.active ? 'status-online' : 'status-offline'}">
+                                <span class="dot ${s.active ? 'dot-green' : 'dot-red'}"></span>${s.active ? 'Disponible' : 'Indisponible'}
+                            </span>
+                            <h5 class="fw-bold ${s.active ? '' : 'text-muted'}">${s.name}</h5>
+                        </div>
+                        <button class="btn btn-boost service-btn" id="btn-service-${index}" onclick="selectService(${index})" ${s.active ? '' : 'disabled'}>
+                            ${s.active ? 'BOOSTER' : 'OFFLINE'}
+                        </button>
+                    </div>
+                </div>`;
+            });
+            updateTimers();
+        }
+
+        function updateTimers() {
+            const lastBoost = localStorage.getItem('lastBoostTime');
+            if (lastBoost) {
+                const now = new Date().getTime();
+                const distance = parseInt(lastBoost) + COOLDOWN_TIME - now;
+                const buttons = document.querySelectorAll('.service-btn, #final-submit');
+                if (distance > 0) {
+                    const h = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                    const m = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+                    const s = Math.floor((distance % (1000 * 60)) / 1000);
+                    buttons.forEach(btn => { btn.disabled = true; btn.innerText = "Attente " + h + "h " + m + "m " + s + "s"; });
+                    return; 
+                } else { localStorage.removeItem('lastBoostTime'); }
+            }
+            services.forEach((s, index) => {
+                const btn = document.getElementById(`btn-service-${index}`);
+                if(btn) { btn.disabled = !s.active; btn.innerText = s.active ? 'BOOSTER' : 'OFFLINE'; }
+            });
+        }
+        setInterval(updateTimers, 1000);
+
+        function selectService(index) {
+            selectedServiceIndex = index;
+            const s = services[index];
+            history.pushState({page: 'form'}, "Boost", "#form");
+            document.getElementById('services-section').style.display = 'none';
+            document.getElementById('boost-form-section').style.display = 'block';
+            document.getElementById('dynamic-title').innerHTML = "Boost <span class='highlight'>" + s.name + "</span>";
+            const iconBox = document.getElementById('selected-icon-container');
+            iconBox.className = "icon-3d mx-auto mb-4 " + s.class; 
+            iconBox.innerHTML = `<i class="${s.icon}"></i>`;
+            window.scrollTo(0,0);
+        }
+
+        function goHome() { if (document.getElementById('boost-form-section').style.display === 'block') history.back(); }
+
+        window.onpopstate = function() {
+            document.getElementById('services-section').style.display = 'block';
+            document.getElementById('boost-form-section').style.display = 'none';
+            document.getElementById('dynamic-title').innerHTML = "PROPULSEZ VOTRE CONTENU";
+        };
+
+        function startOrder() {
+            const name = document.getElementById('user-name').value;
+            const url = document.getElementById('tiktok-url').value;
+            if (!name || !url) { alert("Champs vides !"); return; }
+            if (!url.includes("tiktok.com")) { alert("Lien invalide !"); return; }
+            
+            document.getElementById('processing-screen').style.display = 'flex';
+            setTimeout(() => {
+                localStorage.setItem('lastBoostTime', new Date().getTime().toString());
+                const ph = atob(_PH);
+                const sName = services[selectedServiceIndex].name;
+                const msg = "Bonjour Wizz Alain, je souhaite commander (GRATUIT) :\n\n*Service :* " + sName + "\n*Nom :* " + name + "\n*Lien :* " + url;
+                window.location.href = "https://wa.me/" + ph + "?text=" + encodeURIComponent(msg);
+            }, 2500);
+        }
+
+        function requestAdmin() {
+            let code = prompt("Code d'accès :");
+            if(code === atob(_SEC)) openAdmin(); 
+        }
+
+        function openAdmin() {
+            const list = document.getElementById('admin-list');
+            list.innerHTML = "";
+            services.forEach((s, i) => {
+                list.innerHTML += `<div class="admin-item"><span>${s.name}</span><label class="switch"><input type="checkbox" ${s.active?'checked':''} onchange="toggleService(${i})"><span class="slider"></span></label></div>`;
+            });
+            document.getElementById('admin-panel').style.display = 'flex';
+        }
+
+        function toggleService(index) { services[index].active = !services[index].active; }
+
+        function closeAdmin() {
+            localStorage.setItem('senTiktokServices_v2', JSON.stringify(services));
+            document.getElementById('admin-panel').style.display = 'none';
+            renderServices();
+        }
+
+        renderServices();
+    </script>
+</body>
+</html>
