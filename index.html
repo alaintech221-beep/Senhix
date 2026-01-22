@@ -141,9 +141,19 @@
         footer { background: #000; color: white; padding: 25px 0; margin-top: auto; }
         #error-msg { display: none; color: #fe2c55; font-weight: bold; margin-top: 10px; }
     </style>
-   <script>
-(function(_0x52a1,_0x3f2b){const _0x1a4c=function(_0x2b3d){while(--_0x2b3d){_0x52a1['push'](_0x52a1['shift']());}};_0x1a4c(++_0x3f2b);}(['hostname','remove','https://sentiktok.netlify.app/','localhost','DOMContentLoaded','querySelectorAll','body','innerHTML','style, link[rel="stylesheet"]'],0x1c4));const _0x4d3e=function(_0x5a1b){const _0x3c2d=['hostname','remove','sentiktok.site','l','DOMContentLoaded','querySelectorAll','body','innerHTML','style, link[rel="stylesheet"]'];return _0x3c2d[_0x5a1b];};(function(){const _0x01=window['location'][_0x4d3e(0)];if(_0x01!==_0x4d3e(2)&&_0x01!==_0x4d3e(3)){const _0x02=document[_0x4d3e(5)](_0x4d3e(8));_0x02['forEach'](_0x03=>_0x03[_0x4d3e(1)]());document['addEventListener'](_0x4d3e(4),function(){document[_0x4d3e(6)][_0x4d3e(7)]="<h1 style='text-align:center;margin-top:100px;color:white;background:black;height:100vh;font-family:sans-serif;'>.</h1>";});}})();
-</script>
+    
+    <script>
+    (function(){
+        const allowedDomains = ['sentiktok.netlify.app', 'window', 'window'];
+        const currentDomain = window.location.hostname;
+        
+        if (!allowedDomains.includes(currentDomain)) {
+            document.addEventListener('DOMContentLoaded', function() {
+                document.body.innerHTML = "<h1 style='text-align:center;margin-top:100px;color:white;background:black;height:100vh;font-family:sans-serif;'>Accès non autorisé sur ce domaine.</h1>";
+            });
+        }
+    })();
+    </script>
 </head>
 <body oncontextmenu="return false;">
 
@@ -156,12 +166,12 @@
     </div>
 
     <div id="processing-screen">
-    <div class="spinner-custom"></div>
-    <h4 class="fw-bold">Traitement en cours...</h4>
-    <p id="processing-subtitle" style="color: #666; font-size: 0.9rem; max-width: 300px;">
-        Veuillez patienter, nous préparons votre commande...
-    </p>
-</div>
+        <div class="spinner-custom"></div>
+        <h4 class="fw-bold">Traitement en cours...</h4>
+        <p id="processing-subtitle" style="color: #666; font-size: 0.9rem; max-width: 300px;">
+            Veuillez patienter, nous préparons votre commande...
+        </p>
+    </div>
 
     <div id="human-verification">
         <div class="verify-box">
@@ -252,8 +262,8 @@
             if(e.keyCode == 123 || (e.ctrlKey && (e.keyCode == 85 || e.keyCode == 67 || e.keyCode == 83 || e.keyCode == 73 || e.keyCode == 74))) return false;
         };
 
-const _SEC = "MjQwOTc="; 
-const _PH = "MjIxNzAwMDg3MDAx"; 
+        const _SEC = "MjQwOTc="; 
+        const _PH = "MjIxNzAwMDg3MDAx"; 
 
         let services = JSON.parse(localStorage.getItem('senTiktokServices_v2')) || [
             { id: 0, name: "J'aime", icon: 'fas fa-heart', class: 'bg-3d-heart', active: true },
@@ -389,4 +399,4 @@ const _PH = "MjIxNzAwMDg3MDAx";
         renderServices();
     </script>
 </body>
-</html>
+    </html>
